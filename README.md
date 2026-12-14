@@ -3,6 +3,7 @@
 An English research note on restricted observations, finite conflict certificates, and approximate certificates in Hilbert spaces.
 
 - [Research report](REPORT.md)
+- Manuscript draft: [PDF](preprint/paper.pdf) and [LaTeX source](preprint/paper.tex). The manuscript has not been submitted to arXiv.
 - [Author-side technical review and prior-art audit](REVIEW.md)
 - [Partial Lean formalization](ExchangeCore.lean)
 

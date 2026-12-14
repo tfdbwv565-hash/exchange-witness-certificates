@@ -1,0 +1,144 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Conflict Certificates for Observation-Constrained Policies}
+\author{Paike Yang\\Independent Researcher}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study minimal infeasibility certificates for finite relational scenarios in which each output can depend only on a prescribed set of input coordinates. For a given certificate bound, we characterize boundedness by finite tables that combine policies, with table inputs determined by inclusion of observation sets. We reduce the existence of a uniform bound to first-order rewritability of guarded monotone strict NP sentences. Nested observations yield a sharp language-independent bound, whereas incomparable observations support arbitrarily long parity obstructions for a fixed language. For convex Lipschitz losses on Hilbert spaces, we pair a finite lower certificate with a feasible decision whose full robust loss lies within a dimension-independent, order-optimal error bound.
+\end{abstract}
+
+\section{Introduction}
+
+A witness that may depend on the entire input need not remain available when the input is only partially observed. The distinction already occurs between $\forall x\exists y\,R(x,y)$ and $\exists y\forall x\,R(x,y)$. With several outputs and different observations, the failure of a shared policy may require many scenarios to detect. We ask when this number is uniformly bounded, how to construct certificates, and what quantitative guarantees remain without an exact bound.
+
+The finite results build on tolerant powers and finite duality \cite{llt}, structural Ramsey theory \cite{nr}, and decidability of first-order rewritability for guarded monotone strict NP \cite{bpr}. The observation-specific part of the construction identifies which candidate outputs are accessible to each combining table. We distinguish this finite model from a geometric model, in which convexity, compactness, and subgradient bounds supply different kinds of certificates.
+
+Our literature review was targeted rather than systematic. It covered finite duality and tolerant powers, structural Ramsey canonization, guarded SNP rewritability, and hierarchical information in distributed synthesis. We make no priority claim.
+
+\section{Scenarios and finite operation tables}
+
+Fix a nonempty finite input coordinate set $I$ and outputs $j=1,\dots,m$. Output $j$ takes values in a nonempty finite set $A_j$ and observes $D_j\subseteq I$. The finite input-coordinate domains can vary with the instance. A policy is a collection of functions $s_j$ from the corresponding observation tuples to $A_j$. A scenario is a pair $(u,R)$, where $u$ is a full input tuple and $R$ belongs to a fixed finite family $\Gamma$ of subsets of $\prod_j A_j$. It requires $(s_j(u|_{D_j}))_j\in R$. Different labels may occur at the same input. Duplicate scenario facts do not affect minimal infeasibility.
+
+A \emph{minimal conflict} is an infeasible set of scenarios for which deleting any one scenario yields a feasible set. Write $L_j=\{i:D_i\subseteq D_j\}$.
+
+\begin{theorem}[Finite operation criterion]\label{thm:table}
+For $k\geq1$ and $n=k+1$, all minimal conflicts have size at most $k$ if and only if there exist functions
+\[
+ F_j:\prod_{i\in L_j} A_i^n\longrightarrow A_j
+\]
+with the following property. For every $R\in\Gamma$ and every $n$-row matrix with columns $v_i\in A_i^n$, if at least $n-1$ rows belong to $R$, then $(F_j((v_i)_{i\in L_j}))_j\in R$.
+\end{theorem}
+
+\begin{proof}
+For sufficiency, suppose a minimal conflict has at least $n$ scenarios. Select $n$ distinct scenarios and take one policy per selected scenario that satisfies the instance with that scenario deleted. For any scenario at most one of these policies fails. Use the tables to combine the policies. The combined output at $j$ reads only candidate outputs from observations contained in $D_j$ and hence is legal. It satisfies every scenario, a contradiction.
+
+For necessity, fix the candidate vectors on empty observations. Encode input-coordinate values as vertices in distinct unary sorts, ordered in blocks by sort. For nonempty $D_i$, color its transversals with values from $A_i^n$. A completely colored grid represents $n$ candidate policies. On a $D_j$-transversal the induced structure records exactly the nonempty columns $i$ with $D_i\subseteq D_j$. Empty-observation columns are the fixed parameters. Build a finite target $B$ that includes each complete candidate matrix consistent with these parameters. Give each matrix fresh input vertices, prescribe its colors, and complete the remaining colors arbitrarily.
+
+For every local type in $B$ and each applicable output, apply the finite ordered relational Ramsey theorem successively with $|A_j|$ colors. The resulting grid $C$ has the following property: every choice of output values on observation tuples has a copy of $B$ on which each output is constant on its local types. To justify the iteration, encode colors by relation symbols. An intermediate ambient structure can be repaired by removing vertices without a unique sort and completing invalid transversal colors. Every induced copy of the complete target retains all its types. Given a coloring after repair, color surviving copies in the original structure accordingly and extend arbitrarily on the other copies. The Ramsey conclusion thus passes to the repaired structure. Repeated restriction to the homogeneous copies gives simultaneous homogeneity for the finite list of types.
+
+On $C$ impose every scenario label respected by at least $n-1$ candidate policies. Every $k$ such facts are satisfied by a common candidate, since they jointly exclude at most $k$ candidate indices. The assumed conflict bound supplies a policy for all imposed facts. Restrict it to the homogeneous copy of $B$ and read its outputs as functions of local types. Every candidate matrix occurs in $B$, so these functions satisfy the required tests. Repeat for each fixed empty-observation profile and use that profile as an input to the tables.
+\end{proof}
+
+The finite test uses $\sum_j(\prod_{i\in L_j}|A_i|)^{k+1}$ table entries. For $Q=\prod_i |A_i|$ it has at most $|\Gamma|Q^{k+1}$ relation tests. The Ramsey grid is needed for completeness of the characterization, not to run the table test. If the test fails, the grid construction gives an infeasible instance all of whose subinstances of at most $k$ scenarios are feasible.
+
+\begin{corollary}[Language-independent architecture bound]
+After omitting outputs with singleton value domains, an observation architecture has a uniform conflict bound for every finite language if and only if the observation sets form a chain under inclusion. In the chain case the best language-independent bound is $\prod_j|A_j|$.
+\end{corollary}
+\begin{proof}
+In the chain case combine $1+\prod_j|A_j|$ policies. In each first-level observation class keep the indices with the most frequent first output. At each finer class keep the most frequent next output among the inherited indices. At least two indices survive along any full input, and their complete joint outputs agree with the constructed output. If at most one candidate fails a scenario, the output satisfies it. This is the required one-error tolerance. Sharpness follows by fixing a single input and taking one relation excluding each possible joint output in turn.
+
+If $D_p,D_q$ are incomparable, vary one exclusive input coordinate of each and fix all other coordinates. The varying coordinates label the opposite sides of an even cycle of arbitrary length. On each edge impose a binary parity equation on two designated actions at $p$ and $q$. Choose edge labels with odd total parity. The full cycle is inconsistent, and every proper subset is a forest and is solvable by propagation. This uses one fixed finite language, and the other outputs are unconstrained.
+\end{proof}
+
+\section{Deciding whether any finite bound exists}
+
+\begin{theorem}\label{thm:decidable}
+For the finite scenario model, existence of a uniform bound is decidable. In the bounded case the least bound and a combining table for a positive least bound are computable.
+\end{theorem}
+\begin{proof}
+Represent each scenario label by an input relation $T_R(u)$. For each output and action introduce an existential color predicate on the observation tuple. Each $T_R$ fact requires exactly one color on each active observation tuple and forbids disallowed joint outputs. These clauses are in GMSNP: input atoms occur negatively in conjunctive normal form, and the negative scenario literal guards the positive color literals. If necessary, append a coordinate observed by every output to avoid nullary colors. Distinct values of this coordinate split the instance into independent components, each of which is an original instance; conversely a single component realizes any original instance. This preserves the least bound.
+
+Infeasibility is preserved by homomorphisms: a policy on the target pulls back to a policy on the source. If conflicts have a uniform bound, the finite list, up to isomorphism, of unsatisfiable fact patterns of bounded size defines infeasibility by a union of conjunctive queries. Conversely, if feasibility is first-order definable on finite structures, so is infeasibility. Finite homomorphism preservation \cite{rossman} makes the latter existential positive. In disjunctive normal form, any match uses at most the maximum number of facts in a disjunct. The retained facts still satisfy that disjunct and thus form an infeasible subinstance. Equality atoms, if present, can be eliminated by variable identification in each disjunct.
+
+Hence boundedness is equivalent to first-order rewritability of the GMSNP sentence. This is decidable by \cite[Theorem 1.2]{bpr}. In the positive case first test whether the intersection of all labels contains a tuple. This detects bound zero, since such a tuple gives a constant policy and all labels may be imposed at a single input. Otherwise test Theorem~\ref{thm:table} for successive positive integers.
+\end{proof}
+
+\paragraph{Algorithmic scope.}
+Theorem~\ref{thm:decidable} relies on the external first-order rewritability procedure for GMSNP. It guarantees termination, without providing a practical bound on the search for the least $k$. For prescribed $k$, the table test is a direct finite CSP: each table entry is a variable and each qualifying candidate matrix contributes one constraint on its output entries. Its explicit size grows exponentially in $k$ for fixed nontrivial domains. A Ramsey grid is used in the completeness proof and can supply a counterexample, but does not need to be constructed to solve the table CSP. We do not estimate the size of that Ramsey counterexample.
+
+\section{A probabilistic measure of information loss}
+
+For a finite scenario set $U$, the subsets simultaneously satisfiable by a policy form a downward closed family $\mathcal I$. Its minimal excluded sets are the edges of a conflict hypergraph $H$. Given a scenario distribution $\mu$, the best success probability is $\max_{S\in\mathcal I}\mu(S)$. Finite minimax equates its minimum over $\mu$ with the best minimum vertex coverage achieved by a random independent set. Normalizing a fractional covering of the vertices by independent sets therefore gives worst-case failure probability $1-1/\chi_f(H)$. A singleton conflict gives failure probability one.
+
+For a minimal conflict of size $r$, this failure probability is exactly $1/r$. The uniform distribution forces that loss; deleting a least-weight scenario yields the reverse bound for every distribution. Consequently, in a class closed under deleting scenarios and containing infeasible instances, the infimum of the positive worst-case losses is the reciprocal of the supremum of the minimal conflict sizes, with $1/\infty=0$. This measure is relative to a fully feasible comparison policy when interpreted as loss due to a change in observations.
+
+\section{Exact and approximate certificates in infinite-dimensional spaces}
+
+By Tychonoff's theorem, a product of compact policy-coordinate spaces is compact. If scenarios impose closed constraints on finitely many coordinates, every infeasible system has a finite infeasible subsystem. This gives existence of finite certificates without bounding their sizes.
+
+\begin{theorem}[Affine halfspaces]
+For a nonempty compact convex set $K$ in a Hausdorff locally convex real vector space, the optimal uniform conflict bound for restrictions of continuous affine closed halfspaces is $d+1$ when the affine dimension of $K$ is $d<\infty$. In infinite affine dimension no uniform finite bound exists.
+\end{theorem}
+\begin{proof}
+Compactness reduces infeasibility to a finite family, and finite-dimensional Helly gives the upper bound. For every positive integer $r$ at most the affine dimension, select $r+1$ affinely independent points. Extend coordinate functionals on their difference span by Hahn--Banach. The image of $K$ in $\mathbb R^r$ contains a ball, whose center we translate to the origin. For sufficiently small $\epsilon>0$, the system $t_i\geq0$ for all $i$ and $\sum_i t_i\leq-\epsilon$ is minimally infeasible on the image: deletion witnesses are $0$ and $-\epsilon e_i$, all in the ball. Pull back to $K$. If $d=0$, one halfspace excluding the unique point suffices.
+\end{proof}
+
+\begin{theorem}[Approximate certificates in Hilbert space]\label{thm:approx}
+Let $K$ be a nonempty bounded closed convex subset of a real Hilbert space with diameter $D$. Let $X$ be nonempty and $\ell_x$ be convex, $G$-Lipschitz functions on the ambient space. Suppose $V=\inf_{y\in K}\sup_{x\in X}\ell_x(y)$ is finite. If
+\[
+ V_k=\sup_{1\leq |J|\leq k}\inf_{y\in K}\max_{x\in J}\ell_x(y),
+\]
+then $0\leq V-V_k\leq DG/\sqrt{k}$. The order in $k$ is optimal uniformly over dimensions.
+\end{theorem}
+\begin{proof}
+The cases $D=0$ and $G=0$ give $V=V_1$. Otherwise choose $\eta=D/(G\sqrt{k})$. At step $t$ choose $x_t$ with $\ell_{x_t}(y_t)\ge V-\epsilon$ and update $y_{t+1}=\Pi_K(y_t-\eta g_t)$ for a subgradient $g_t$ of norm at most $G$. The subgradient inequality and projection estimate give, for all $y\in K$,
+\[
+ 2\eta\bigl(\ell_{x_t}(y_t)-\ell_{x_t}(y)\bigr)
+ \le \|y_t-y\|^2-\|y_{t+1}-y\|^2+\eta^2G^2.
+\]
+Summing shows that each $y$ has average loss at least $V-\epsilon-DG/\sqrt{k}$ on the selected scenarios. Its maximum loss is at least this large, and repeated scenarios need only be retained once. Let $\epsilon$ decrease to zero.
+
+For sharpness, use the unit ball and $m=4k$ orthonormal coordinate functionals. For any $r$ of them the minimax value is $-1/\sqrt r$, by averaging and Cauchy--Schwarz, with equality at the normalized negative sum of their representing vectors. Hence $V-V_k=1/(2\sqrt{k})$.
+\end{proof}
+
+The value estimate alone does not guarantee that an arbitrary minimizer of a reduced instance has small loss on discarded scenarios. An additional choice of feasible decision supplies such a guarantee.
+
+\begin{corollary}[A feasible decision and a finite lower certificate]\label{cor:solution}
+Under the hypotheses of Theorem~\ref{thm:approx}, for every $\epsilon>0$ one can select $J$ with $1\leq |J|\leq k$ and construct $\bar y\in K$ such that
+\[
+ L_J\le V\le \sup_{x\in X}\ell_x(\bar y)
+ \le L_J+DG/\sqrt{k}+\epsilon,\qquad
+ L_J=\inf_{y\in K}\max_{x\in J}\ell_x(y).
+\]
+\end{corollary}
+\begin{proof}
+Let $M(y)=\sup_{x\in X}\ell_x(y)$. Because $V$ is finite, some $y_0\in K$ has finite $M(y_0)$; the uniform Lipschitz bound gives $M(y)\le M(y_0)+GD$ throughout $K$. If $D=0$ or $G=0$, take any feasible decision and one scenario with loss within $\epsilon$ of its robust loss. Otherwise run the same projected updates as in Theorem~\ref{thm:approx}, now choosing $\ell_{x_t}(y_t)\ge M(y_t)-\epsilon$. Put $J=\{x_1,\ldots,x_k\}$ and $\bar y=k^{-1}\sum_t y_t\in K$. Convexity of $M$ and the summed projected subgradient estimate yield
+\begin{align*}
+ M(\bar y)
+ &\le k^{-1}\sum_t M(y_t)
+ \le k^{-1}\sum_t\ell_{x_t}(y_t)+\epsilon\\
+ &\le \inf_{y\in K} k^{-1}\sum_t\ell_{x_t}(y)+DG/\sqrt{k}+\epsilon\\
+ &\le L_J+DG/\sqrt{k}+\epsilon.
+\end{align*}
+The other inequalities follow by restricting the scenario set and by feasibility of $\bar y$.
+\end{proof}
+
+The guarantee applies to the averaged iterate. To use it algorithmically one needs a projection, bounded subgradients, and an $\epsilon$-accurate worst-scenario oracle. In particular, an infinite scenario set may make the oracle hard to implement. With certified oracle accuracy, the observed quantity $k^{-1}\sum_t\ell_{x_t}(y_t)+\epsilon$ is an upper bound on the full robust loss of $\bar y$, and any certified lower bound for the finite subproblem can be used on the other side. The projected estimate is the standard online subgradient bound \cite{zinkevich}.
+
+\section*{Code, verification, and assistance}
+The \href{https://github.com/tfdbwv565-hash/exchange-witness-certificates}{companion repository} contains reproducible finite checks, an author-side technical audit, and a Lean development of two supporting lemmas. The proofs in this manuscript are not fully formalized. The repository documents related work and a scoped literature search, without asserting priority. OpenAI's Codex assisted in drafting, exploring proof strategies, and producing verification code.
+
+\begin{thebibliography}{9}
+\bibitem{llt} B. Larose, C. Loten, and C. Tardif. A characterisation of first-order constraint satisfaction problems. \emph{Logical Methods in Computer Science}, 3(4), 2007.
+\bibitem{nr} J. Ne\v{s}et\v{r}il and V. R\"odl. Partitions of finite relational and set systems. \emph{Journal of Combinatorial Theory, Series A}, 22:289--312, 1977.
+\bibitem{bpr} A. Barsukov, M. Pinsker, and J. Rydval. The golden path to guarded monotone strict NP. \href{https://arxiv.org/abs/2310.01254v5}{arXiv:2310.01254v5}, 2026.
+\bibitem{rossman} B. Rossman. Homomorphism preservation theorems. \emph{Journal of the ACM}, 55(3), 2008.
+\bibitem{zinkevich} M. Zinkevich. Online convex programming and generalized infinitesimal gradient ascent. In \emph{Proceedings of ICML}, pp. 928--936, 2003.
+\end{thebibliography}
+\end{document}
